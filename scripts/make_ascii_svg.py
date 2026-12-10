@@ -30,19 +30,21 @@ RAMP = " .`:-=+*cs#%@"  # bright(sparse) -> dark(dense); leading space clears bg
 
 # the prepped image already has bg removed + CLAHE local contrast, so only
 # light global tuning is needed here.
-CONTRAST = 1.05
+CONTRAST = 1.08
 BRIGHTNESS = 1.0
-GAMMA = 1.18          # >1 brightens mids -> face lands in sparser chars
+GAMMA = 1.10          # >1 brightens mids -> face lands in sparser chars
 SHARPEN = False
-WHITE_FLOOR = 0.80    # luminance above this is forced to blank (space)
+WHITE_FLOOR = 0.90    # luminance above this is forced to blank (space)
 
 PAD = 28
 TITLEBAR_H = 34
+ART_TOP = TITLEBAR_H + 12
 STATUS_H = 36
 ART_W = COLS * CELL_W
 ART_H = ROWS * CELL_H
+STATUS_LINE_Y = ART_TOP + ART_H + 10
 CANVAS_W = ART_W + PAD * 2
-CANVAS_H = TITLEBAR_H + ART_H + STATUS_H + PAD
+CANVAS_H = STATUS_LINE_Y + STATUS_H
 
 BG = "#0d1117"
 BG2 = "#111722"
@@ -80,7 +82,7 @@ for y in range(ROWS):
         chars.append(RAMP[idx])
     rows_txt.append("".join(chars))
 
-art_top = TITLEBAR_H + 18
+art_top = ART_TOP
 
 # ---- 2. assemble SVG ------------------------------------------------------
 parts = []
@@ -133,12 +135,12 @@ for ry, line in enumerate(rows_txt):
     )
 
 # status bar with a steady blinking cursor
-status_line_y = TITLEBAR_H + ART_H + PAD * 0.35
-status_y = status_line_y + 19
+status_line_y = STATUS_LINE_Y
+status_y = status_line_y + 23
 parts.append(f'<line x1="0" y1="{status_line_y:.1f}" x2="{CANVAS_W}" y2="{status_line_y:.1f}" stroke="{FRAME}"/>')
 parts.append(f'<text x="{PAD}" y="{status_y:.1f}" fill="{TITLE_TEXT}" font-size="14">'
              f'pulind@github:~$ whoami <tspan fill="{INK}">Pulind Gadhia</tspan></text>')
-parts.append(f'<rect x="{PAD+196}" y="{status_y-12:.1f}" width="8" height="14" fill="{INK}">'
+parts.append(f'<rect x="{PAD+318}" y="{status_y-12:.1f}" width="8" height="14" fill="{INK}">'
              f'<animate attributeName="opacity" values="1;1;0;0" keyTimes="0;0.5;0.51;1" '
              f'dur="1s" repeatCount="indefinite"/></rect>')
 
